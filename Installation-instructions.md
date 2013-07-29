@@ -108,7 +108,7 @@ This only applies if you are using Mono. There may be an equivalent step if you 
 
 ## Start collecting word statistics
 
-1. Start SampleStreamConsumer.exe on the server and let it run without any rate limit (the 0 parameter) while you continue setting up the system. This lets the system build up decently accurate language statistics, which will be needed soon for the system to calculate how similar tweets are to each other. To run SampleStreamConsumer on Linux, from the /bin folder:
+1. Start SampleStreamConsumer.exe on the server and let it run without any rate limit (the 0 parameter) while you continue setting up the system. This lets the system build up decently accurate language statistics, which will be needed soon for the system to calculate how similar tweets are to each other. To run SampleStreamConsumer on Linux, from the `/bin/ct` folder:
 ```
 > mono SampleStreamConsumer.exe 0
 ```
@@ -123,7 +123,7 @@ If there is data in the table, let the process run and move on to the next step,
 
 ## Set up the web front-end
 
-1. In some way make the /Web/public-html directory publicly accessible from your web server. On Linux/Apache an easy way is to create a symbolic link from the /Web/public-html folder to the web root:
+1. In some way make the /Web/public-html directory publicly accessible from your web server. On Linux/Apache an easy way is to create a symbolic link from the `/Web/public-html` folder to the web root:
 ```
 ln -s /path/to/web/root/crisistracker /path/to/CrisisTracker/Web/public-html
 ```
