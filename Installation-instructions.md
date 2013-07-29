@@ -42,7 +42,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON AidrPredict.* TO 'enter_username_here'@'
 ```
 /bin/settings.xml
 /bin/aidr/config/config.txt
-/Web/public-html/api/database.php
+/Web/api/database.php
 ```
 
 
@@ -123,9 +123,9 @@ If there is data in the table, let the process run and move on to the next step,
 
 ## Set up the web front-end
 
-1. In some way make the /Web/public-html directory publicly accessible from your web server. On Linux/Apache an easy way is to create a symbolic link from the `/Web/public-html` folder to the web root:
+1. In some way make the `/Web` directory publicly accessible from your web server. On Linux/Apache an easy way is to create a symbolic link from the `/Web` folder to the web root:
 ```
-ln -s /path/to/web/root/crisistracker /path/to/CrisisTracker/Web/public-html
+ln -s /path/to/web/root/crisistracker /path/to/CrisisTracker/Web
 ```
 2. Load up the site in a web browser and check that it is accessible. There is no data yet in the database, so everything will look empty.
 
