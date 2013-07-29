@@ -10,7 +10,7 @@ Expect to spend an hour to set up and configure the system, plus additional time
 - CrisisTracker has successfully been set up on Linux, Windows and Mac servers, but has mainly been tested on Ubuntu  12.04.2.
 - [Mono](http://www.go-mono.com/mono-downloads/download.html)/.NET Framework (tested with Mono 2.10.9 on Ubuntu 12.04.2)
 - [MySQL](http://www.go-mono.com/mono-downloads/download.html)(tested with 5.5.31) (you can also install a [LAMP](http://www.howtoforge.com/ubuntu_debian_lamp_server) or [WAMP](http://www.wampserver.com/en/) server package)
-- A PHP server (tested with [Apache 2](http://httpd.apache.org/download.cgi)/PHP 5.3.10)
+- A PHP server (tested with [Apache 2](http://httpd.apache.org/download.cgi)/PHP 5.3.10) with mysqli. In Ubuntu, install packages "apache2", "php5-mysql" and "libapache2-mod-php5".
 - Around 1 Mbps dedicated server bandwidth for the Twitter streams, plus web traffic.
 - CPU and memory requirements vary greatly with the scale of the tracked event. A deployment for the Syrian civil war (100k-700k tweets/day) used approximately two CPU cores, a few GB of RAM and up to 100 GB of  storage. The main performance bottleneck in the system is large joins on database tables, and additional RAM may help if queries are timing out.
 
