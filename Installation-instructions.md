@@ -43,6 +43,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON AidrPredict.* TO 'enter_username_here'@'
 /bin/settings.xml
 /bin/aidr/config/config.txt
 /Web/api/database.php
+/Web/aidr/db.php
 ```
 
 
