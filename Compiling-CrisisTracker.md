@@ -2,12 +2,12 @@ First install the Mono framework (Linux/Mac/Windows), or .Net framework (Windows
 
 Compile the CrisisTracker back-end using the following commands from the `/Server` directory:
 ```
-> mcs -r:MySql.Data.dll,LinqToTwitterCP.dll -pkg:dotnet -target:library -out:CrisisTracker.Common.dll Common/*.cs
-> mcs -r:MySql.Data.dll,LinqToTwitterCP.dll,CrisisTracker.Common.dll -pkg:dotnet -out:SampleStreamConsumer.exe SampleStreamConsumer/*.cs
-> mcs -r:MySql.Data.dll,LinqToTwitterCP.dll,CrisisTracker.Common.dll -pkg:dotnet -out:FilterStreamConsumerAidr.exe FilterStreamConsumerAidr/*.cs
-> mcs -r:MySql.Data.dll,LinqToTwitterCP.dll,CrisisTracker.Common.dll -pkg:dotnet -out:AidrRedisConsumer.exe AidrRedisConsumer/*.cs
-> mcs -r:MySql.Data.dll,LinqToTwitterCP.dll,CrisisTracker.Common.dll -pkg:dotnet -out:TweetParser.exe TweetParser/*.cs
-> mcs -r:MySql.Data.dll,LinqToTwitterCP.dll,CrisisTracker.Common.dll -pkg:dotnet -out:TweetClusterer.exe TweetClusterer/*.cs
+mcs -r:MySql.Data.dll,LinqToTwitterCP.dll -pkg:dotnet -target:library -out:CrisisTracker.Common.dll Common/*.cs
+mcs -r:MySql.Data.dll,LinqToTwitterCP.dll,CrisisTracker.Common.dll -pkg:dotnet -out:SampleStreamConsumer.exe SampleStreamConsumer/*.cs
+mcs -r:MySql.Data.dll,LinqToTwitterCP.dll,CrisisTracker.Common.dll -pkg:dotnet -out:FilterStreamConsumerAidr.exe FilterStreamConsumerAidr/*.cs
+mcs -r:MySql.Data.dll,LinqToTwitterCP.dll,CrisisTracker.Common.dll -pkg:dotnet -out:AidrRedisConsumer.exe AidrRedisConsumer/*.cs
+mcs -r:MySql.Data.dll,LinqToTwitterCP.dll,CrisisTracker.Common.dll -pkg:dotnet -out:TweetParser.exe TweetParser/*.cs
+mcs -r:MySql.Data.dll,LinqToTwitterCP.dll,CrisisTracker.Common.dll -pkg:dotnet -out:TweetClusterer.exe TweetClusterer/*.cs
 ```
 
 You should now have the following files in the `/Server` directory.
