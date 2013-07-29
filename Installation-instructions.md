@@ -161,11 +161,12 @@ For more information about AIDR's Predict module, see http://aidr.qcri.org
 ## Run the CrisisTracker back-end
 
 1. Close SampleStreamConsumer.exe (`ctrl-c`) that you started previously.
-2. Run CrisisTracker's back-end. On Linux, from the `/bin` folder:
+2. Make sure the Redis server is running.
+3. Run CrisisTracker's back-end. On Linux, from the `/bin` folder:
 ```
 > sh run_ct_with_aidr.sh
 ```
-3. Check that all the six applications that make up CrisisTracker have been started:
+4. Check that all the six applications that make up CrisisTracker have been started:
 ```
 > screen -ls
 ```
@@ -180,7 +181,7 @@ TweetClusterer
 ```
 If not, run "sh stop_ct_with_aidr.sh" and check `debug.txt`.
 
-3. Check that all major database tables are being populated (if not, check `debug.txt`):
+5. Check that all major database tables are being populated (if not, check `debug.txt`):
 ```sql
  select count(*) from Word;
  select count(*) from WordScore;
@@ -189,9 +190,9 @@ If not, run "sh stop_ct_with_aidr.sh" and check `debug.txt`.
  select count(*) from Story;
 ```
 
-4. Open/refresh your web browser to check that the web front-end is displaying stories.
+6. Open/refresh your web browser to check that the web front-end is displaying stories.
 
-5. CrisisTracker runs the different applications in screens. You can attach to a screen with `screen -r name` where `name` is the process ID or screen alias (e.g. SampleConsumer). To leave a screen you press `ctrl-a` `ctrl-d`. To close a program (and the screen) press `ctrl-c`.
+7. CrisisTracker runs the different applications in screens. You can attach to a screen with `screen -r name` where `name` is the process ID or screen alias (e.g. SampleConsumer). To leave a screen you press `ctrl-a` `ctrl-d`. To close a program (and the screen) press `ctrl-c`.
 
 
 ## Teach AIDR how to classify reports
