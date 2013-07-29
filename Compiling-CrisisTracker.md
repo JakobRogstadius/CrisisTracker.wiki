@@ -12,8 +12,9 @@ mcs -r:MySql.Data.dll,LinqToTwitterCP.dll,CrisisTracker.Common.dll -pkg:dotnet -
 
 You should now have the following files in the `/Server` directory.
 - CrisisTracker.Common.dll
-- FilterStreamConsumer.exe
+- FilterStreamConsumerAidr.exe
 - SampleStreamConsumer.exe
+- AidrRedisConsumer.exe
 - TweetParser.exe
 - TweetClusterer.exe
 - settings.xml (if this is missing, copy it from `/Server/Common`)
