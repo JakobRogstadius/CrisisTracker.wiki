@@ -1,5 +1,3 @@
-# Compiling the CrisisTracker back-end
-
 First install the Mono framework (Linux/Mac/Windows), or .Net framework (Windows). CrisisTracker has been tested with Mono 2.10.9.
 
 Compile the CrisisTracker back-end using the following commands from the `/Server` directory:
