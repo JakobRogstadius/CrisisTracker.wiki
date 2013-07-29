@@ -22,7 +22,7 @@ Additional requirements for running [AIDR Predict](http://aidr.qcri.org), which 
 
 1. Register one new Twitter account for the system to use. The current version of the system only reads data.
 2. Go to https://dev.twitter.com/apps and create two new applications for your new twitter account. Suggested application names are "SampleStreamConsumer-NAME" and "FilterStreamConsumer-NAME" where NAME is the name of your deployment. None of the information you fill in will not be presented to end-users, and you can enter any placeholder for the callback field. Generate access tokens for both applications and leave their access level at read-only.
-3. Open `/bin/settings.xml` and enter the values for "consumer key", "consumer secret", "access token" and "access token secret" for both SampleStreamConsumer and FilterStreamConsumer.
+3. Open `/binaries/settings.xml` and enter the values for "consumer key", "consumer secret", "access token" and "access token secret" for both SampleStreamConsumer and FilterStreamConsumer.
 
 ## Create the database(s)
 
@@ -40,8 +40,8 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON AidrPredict.* TO 'enter_username_here'@'
 
 5. Enter the correct database credentials and connection string in the following files:
 ```
-/bin/settings.xml
-/bin/aidr/config/config.txt
+/binaries/settings.xml
+/binaries/aidr/config/config.txt
 /Web/api/database.php
 /Web/aidr/db.php
 ```
@@ -109,7 +109,7 @@ This only applies if you are using Mono. There may be an equivalent step if you 
 
 ## Start collecting word statistics
 
-1. Start SampleStreamConsumer.exe on the server and let it run without any rate limit (the 0 parameter) while you continue setting up the system. This lets the system build up decently accurate language statistics, which will be needed soon for the system to calculate how similar tweets are to each other. To run SampleStreamConsumer on Linux, from the `/bin/ct` folder:
+1. Start SampleStreamConsumer.exe on the server and let it run without any rate limit (the 0 parameter) while you continue setting up the system. This lets the system build up decently accurate language statistics, which will be needed soon for the system to calculate how similar tweets are to each other. To run SampleStreamConsumer on Linux, from the `/binaries/ct` folder:
 ```
 > mono SampleStreamConsumer.exe 0
 ```
@@ -151,7 +151,7 @@ ln -s /path/to/web/root/crisistracker /path/to/CrisisTracker/Web
 ```
 4. From the overview page, click "Add new crisis". Give your crisis a code (e.g. bigtown_hurricane_2013.en, see note below), a name, a type and add the attributes you created.
 
-5. Open `/bin/settings.xml` in a text editor. Modify the crisis code under filterStreamConsumerAidr and aidrRedisConsumer to match the code prefix you used in the previous step. If you created "wars_of_the_roses.en" and "wars_of_the_roses.fr", you enter "wars_of_the_roses" as the crisis code and "aidr_predict.wars_of_the_roses.*" as the subscribe pattern.
+5. Open `/binaries/settings.xml` in a text editor. Modify the crisis code under filterStreamConsumerAidr and aidrRedisConsumer to match the code prefix you used in the previous step. If you created "wars_of_the_roses.en" and "wars_of_the_roses.fr", you enter "wars_of_the_roses" as the crisis code and "aidr_predict.wars_of_the_roses.*" as the subscribe pattern.
 
 Note regarding crisis codes and content languages:
 AIDR's predict module performs better if it can learn how to process content separately for each language. To get this to work with CrisisTracker, you need to create one "crisis" in AIDR for each language in which you expect to get a lot of reports. Give each of your crises the code [prefix.lang], where prefix is for instance mycity_hurricane_2013 and lang is a language code (e.g. .en, .es, .ar, .de, .fr). To classify all languages together, create a single crisis ending with .* . Remember to add all of the attributes you created to each of your crises.
