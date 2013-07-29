@@ -161,7 +161,7 @@ For more information about AIDR's Predict module, see http://aidr.qcri.org
 ## Run the CrisisTracker back-end
 
 1. Close SampleStreamConsumer.exe (`ctrl-c`) that you started previously.
-2. Run CrisisTracker's back-end. On Linux, from the /bin folder:
+2. Run CrisisTracker's back-end. On Linux, from the `/bin` folder:
 ```
 > sh run_ct_with_aidr.sh
 ```
