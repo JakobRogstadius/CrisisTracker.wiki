@@ -87,15 +87,15 @@ UserName    User name (not used, but helps to tell user IDs apart), or null
 Region      Geographic region (box) for which to track geotagged tweets, or null. Enter coordinates as minlon,minlat,maxlon,maxlat. (see *****)
 ```
 
-\* = Leave emtpy, the value is calculated automatically
+\* Leave emtpy, the value is calculated automatically
 
-** = CrisisTracker performs a second filtering pass of all incoming tweets, where a tweet is discarded unless it matches at least a) one strong filter or b) at least two weak filters. In most cases you should only use strong filters, but occasionally it's very difficult to find specific enough filters and you may need to rely on combinations of several weak ones.
+** CrisisTracker performs a second filtering pass of all incoming tweets, where a tweet is discarded unless it matches at least a) one strong filter or b) at least two weak filters. In most cases you should only use strong filters, but occasionally it's very difficult to find specific enough filters and you may need to rely on combinations of several weak ones.
 
-*** = Each filter can only be of one type. Twitter's API does not support tracking for instance the word "fire" only within a geographic bounding box. If you absolutely need this, consider using weak filters, or rewrite CrisisTracker's second-pass filtering logic in `/Server/TweetParser/TweetParser.cs`, `RemoveOffTopicTweets()`, then recompile.
+*** Each filter can only be of one type. Twitter's API does not support tracking for instance the word "fire" only within a geographic bounding box. If you absolutely need this, consider using weak filters, or rewrite CrisisTracker's second-pass filtering logic in `/Server/TweetParser/TweetParser.cs`, `RemoveOffTopicTweets()`, then recompile.
 
-**** = Keywords should be entered lower-case. Avoid keywords with low specificity such as "need", "water" or "fire", as these will match many unrelated tweets and quickly make you hit the rate limit. Good keywords are event-specific hashtags, location names, people names or other words that are likely to occur mainly for your event of interest. "mykeyword" will match both "mykeyword" and "#mykeyword". You can create logical and-filters by entering multiple space-separated words in one filter, such as "fire australia" which will match any tweet containing both words.
+**** Keywords should be entered lower-case. Avoid keywords with low specificity such as "need", "water" or "fire", as these will match many unrelated tweets and quickly make you hit the rate limit. Good keywords are event-specific hashtags, location names, people names or other words that are likely to occur mainly for your event of interest. "mykeyword" will match both "mykeyword" and "#mykeyword". You can create logical and-filters by entering multiple space-separated words in one filter, such as "fire australia" which will match any tweet containing both words.
 
-***** = On average, only around 1% of all tweets are geotagged. This effectively means that if you only track content by location, you will miss 99% of all tweets. Locations and keywords are matched separately against tweets, not together.
+***** On average, only around 1% of all tweets are geotagged. This effectively means that if you only track content by location, you will miss 99% of all tweets. Locations and keywords are matched separately against tweets, not together.
 
 
 ## Install Mono and add Twitter's root certificate to Mono's trust store
