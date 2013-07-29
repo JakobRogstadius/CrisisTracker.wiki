@@ -48,7 +48,7 @@ GRANT SELECT, INSERT, UPDATE, DELETE ON AidrPredict.* TO 'enter_username_here'@'
 
 ## Specify tracking filters
 
-###Short version
+### Simple
 
 Add tracking filters to the TwitterTrackFilter table. The amount of noise in the system is largely dependent on the specificity of these filters. "oklahoma tornado" and "#okstorm" are examples of very specific filters, while "fire" or a bounding box covering the US East Coast are very unspecific.
 
@@ -71,7 +71,7 @@ INSERT INTO TwitterTrackFilter (FilterType, Word) VALUES
 
 All filters are tracked on Twitter, and any posted Tweet matching any of your filters will be sent to your CrisisTracker instance (and will count against your API rate limit). If all your filters together match more than 1% of all tweets globally, your stream will be rate limited and no tweets will be sent for a while.
 
-### Long version
+### Advanced
 
 Columns in the TwitterTrackFilter database table:
 ```
