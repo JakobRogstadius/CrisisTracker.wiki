@@ -1,5 +1,13 @@
 First install the Mono framework (Linux/Mac/Windows), or .Net framework (Windows). CrisisTracker has been tested with Mono 2.10.9.
 
+## Visual Studio
+
+Several project files are included for use with Visual Studio. Using these is recommended if you want to make extensive modifications to the code, however, [integrating Mono as a target platform](http://nbevans.wordpress.com/2013/02/13/targeting-mono-in-visual-studio-2012/) can be a bit tricky.
+
+After building, assemblies will be located in the `/Server/[module]/bin/release/` directory.
+
+## Command line 
+
 Compile the CrisisTracker back-end using the following commands from the `/Server` directory:
 ```
 mcs -r:MySql.Data.dll,LinqToTwitterCP.dll -pkg:dotnet -target:library -out:CrisisTracker.Common.dll Common/*.cs
