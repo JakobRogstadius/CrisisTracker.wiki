@@ -192,8 +192,30 @@ If not, run "sh stop_ct_with_aidr.sh" and check `debug.txt`.
 
 6. Open/refresh your web browser to check that the web front-end is displaying stories.
 
-7. CrisisTracker runs the different applications in screens. You can attach to a screen with `screen -r name` where `name` is the process ID or screen alias (e.g. SampleConsumer). To leave a screen you press `ctrl-a` `ctrl-d`. To close a program (and the screen) press `ctrl-c`.
+### Debugging
 
+CrisisTracker runs its different applications in [screens](http://www.rackaid.com/resources/linux-screen-tutorial-and-how-to/). You can attach to a screen with `screen -r name` where `name` is the process ID or screen alias (e.g. SampleConsumer). To leave a screen you press `ctrl-a` `ctrl-d`. To close a program (and the screen) press `ctrl-c`.
+
+The following SQL commands can be used to check that everything is working properly. If any of the statements returns no (or old) data, debug by first checking the debug.txt file for errors and then attaching to the corresponding screen to see if any clues are to be found there.
+
+```sql
+-- Check that tweets are being collected from Twitter and stored by SampleStreamConsumer
+select * from TweetJson where WordStatsOnly limit 10;
+
+-- Check that tweets are being collected from Twitter and stored by FilterStreamConsumer/FilterStreamConsumerAidr
+select * from TweetJson where not WordStatsOnly limit 10;
+
+-- Check that tweets are being parsed correctly by TweetParser/TweetParserAidr
+select CreatedAt from Tweet order by TweetID desc limit 10;
+
+-- Check that TweetClusters are being created by TweetClusterer
+select StartTime from TweetCluster where StartTime < utc_timestamp() order by TweetClusterID desc limit 10;
+
+-- Check that Stories are being created by TweetClusterer
+select StartTime from Story order by StoryID desc limit 10;
+```
+
+**NOTE:** AIDR's classification module does not write to debug.txt and attaching to the screen is the only way to see possible error messages.
 
 ## Teach AIDR how to classify reports
 
