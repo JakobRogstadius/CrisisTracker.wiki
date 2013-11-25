@@ -131,7 +131,9 @@ ln -s /path/to/web/root/crisistracker /path/to/CrisisTracker/Web
 2. Load up the site in a web browser and check that it is accessible. There is no data yet in the database, so everything will look empty.
 
 
-## Configure AIDR's Predict module
+## (Optional) Configure AIDR's Predict module
+
+This step is only required if you wish to use the automated topic classification feature. This feature enables more generic topic-based search, but text-based search is supported without AIDR.
 
 1. Go to www.YourCrisisTrackerURLHere.com/aidr/admin/overview.php
 2. From the overview page, click "Manage crisis types" and create a new crisis type (e.g. hurricane, earthquake, war)
@@ -160,6 +162,8 @@ For more information about AIDR's Predict module, see http://aidr.qcri.org
 
 ## Run the CrisisTracker back-end
 
+### With AIDR Predict
+
 1. Close SampleStreamConsumer.exe (`ctrl-c`) that you started previously.
 2. Make sure the Redis server is running.
 3. Run CrisisTracker's back-end. On Linux, from the `/bin` folder:
@@ -179,7 +183,38 @@ AidrConsumer
 TweetParser
 TweetClusterer
 ```
-If not, run "sh stop_ct_with_aidr.sh" and check `debug.txt`.
+If not, run `sh stop_ct_with_aidr.sh` and check `debug.txt`.
+
+5. Check that all major database tables are being populated (if not, check `debug.txt`):
+```sql
+ select count(*) from Word;
+ select count(*) from WordScore;
+ select count(*) from Tweet;
+ select count(*) from TweetCluster;
+ select count(*) from Story;
+```
+
+6. Open/refresh your web browser to check that the web front-end is displaying stories.
+
+### Without AIDR Predict
+
+1. Close SampleStreamConsumer.exe (`ctrl-c`) that you started previously.
+3. Run CrisisTracker's back-end. On Linux, from the `/bin` folder:
+```
+> sh run_ct_without_aidr.sh
+```
+4. Check that all the four applications that make up CrisisTracker have been started:
+```
+> screen -ls
+```
+This should list
+```
+SampleConsumer
+FilterConsumer
+TweetParser
+TweetClusterer
+```
+If not, run `sh stop_ct_without_aidr.sh` and check `debug.txt`.
 
 5. Check that all major database tables are being populated (if not, check `debug.txt`):
 ```sql
@@ -217,7 +252,7 @@ select StartTime from Story order by StoryID desc limit 10;
 
 **NOTE:** AIDR's classification module does not write to debug.txt and attaching to the screen is the only way to see possible error messages.
 
-## Teach AIDR how to classify reports
+## (Optional) Teach AIDR how to classify reports
 
 From the CrisisTracker landing page, click "Train" and start labeling tweets. The classifiers will be retrained after every 20 tweets that you label, and it may take 50-500 labeled tweets to reach decent classification performance.
 
@@ -227,11 +262,35 @@ www.yourcrisistracker.com/aidr/admin/overview.php
 Note that it is good to label examples over several days, as this provides the system with more language variety from which to learn the concepts behind the labels.
 
 
-## Secure the AIDR admin pages
+## (Optional) Secure the AIDR admin pages
 
 If you are running a public deployment, you should password protect the /Web/aidr/admin/ folder. See your web server's documentation for how to do this.
 
 By default, each label provided through the training page is considered a training example. However, AIDR also supports collecting labels from multiple users, which are then averaged to get a final training example. To enable this mode, edit `/Web/aidr/tagging/task_management.php` and change `$answersPerTask` and `$minAgreement` to 2 or more.
+
+
+## (Optional) Enable the tweet map in the web front-end
+
+CrisisTracker has an optional map-based search feature that can be enabled with a few simple steps. Intuitively, such a map would show geotagged tweets. However, geotags are typically not available for 97-99% of tweets, and even geotagged tweets often discuss events in locations other than the location of the author. Instead, the map uses predefined place names that when clicked bring up tweets mentioning that location.
+
+To enable the map, first populate the database table "PlaceName" with location names as well as their geographic coordinates. Use a tool such as http://www.latlong.net/ to find the coordinates of places. Example:
+```sql
+insert into PlaceName (PlaceName, Latitude, Longitude) values
+('moscow',55.755826,37.617300),
+('new york',40.714353,-74.005973),
+('tokyo',35.689487,139.691706);
+```
+
+Second, open your index.html file in the web root and change
+```
+<!--<a href="geotweets.html" onclick="return loadPage('geotweets.html');">Tweet Map</a>-->
+```
+to
+```
+<a href="geotweets.html" onclick="return loadPage('geotweets.html');">Tweet Map</a>
+```
+
+There should now be a "Tweet Map" option in the top menu of your CrisisTracker deployment. On this page, you should see markers for the locations you have added, and clicking the markers should bring up tweets related to that location.
 
 
 ## Done
