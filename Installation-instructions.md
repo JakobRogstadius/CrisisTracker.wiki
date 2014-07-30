@@ -168,7 +168,7 @@ For more information about AIDR's Predict module, see http://aidr.qcri.org
 2. Make sure the Redis server is running.
 3. Run CrisisTracker's back-end. On Linux, from the `/bin` folder:
 ```
-> sh run_ct_with_aidr.sh
+> sh start_ct_with_aidr.sh
 ```
 4. Check that all the six applications that make up CrisisTracker have been started:
 ```
@@ -201,7 +201,7 @@ If not, run `sh stop_ct_with_aidr.sh` and check `debug.txt`.
 1. Close SampleStreamConsumer.exe (`ctrl-c`) that you started previously.
 3. Run CrisisTracker's back-end. On Linux, from the `/bin` folder:
 ```
-> sh run_ct_without_aidr.sh
+> sh start_ct_without_aidr.sh
 ```
 4. Check that all the four applications that make up CrisisTracker have been started:
 ```
