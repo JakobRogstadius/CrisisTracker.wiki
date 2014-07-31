@@ -32,20 +32,21 @@ Additional requirements for running [AIDR Predict](http://aidr.qcri.org), which 
 3. Run /Documentation/create_aidr_database_script.txt (required for AIDR integration)
 
 4. Create a MySQL account for CrisisTracker to use, with read and write access to the database(s) you just created. Example syntax:
-```sql
-CREATE USER 'enter_username_here'@'localhost' IDENTIFIED BY 'enter_password_here';
-GRANT SELECT, INSERT, UPDATE, DELETE ON CrisisTracker.* TO 'enter_username_here'@'localhost';
-GRANT SELECT, INSERT, UPDATE, DELETE ON AidrPredict.* TO 'enter_username_here'@'localhost';
-```
+
+    ```sql
+    CREATE USER 'enter_username_here'@'localhost' IDENTIFIED BY 'enter_password_here';
+    GRANT SELECT, INSERT, UPDATE, DELETE ON CrisisTracker.* TO 'enter_username_here'@'localhost';
+    GRANT SELECT, INSERT, UPDATE, DELETE ON AidrPredict.* TO 'enter_username_here'@'localhost';
+    ```
 
 5. Enter the correct database credentials and connection string in the following files:
-```
-/binaries/settings.xml
-/binaries/aidr/config/config.txt
-/Web/api/database.php
-/Web/aidr/db.php
-```
 
+    ```
+    /binaries/settings.xml
+    /binaries/aidr/config/config.txt
+    /Web/api/database.php
+    /Web/aidr/db.php
+    ```
 
 ## Specify tracking filters
 
@@ -57,6 +58,7 @@ See "track", "follow" and "locations" in [Twitter's API documentation](https://d
 
 
 Add filters by modifying and running this query against the database:
+
 ```sql
 INSERT INTO TwitterTrackFilter (FilterType, Word) VALUES
 (0, 'aleppo'), -- matches aleppo, Aleppo, #aleppo and www.nytimes.com/renewed-aleppo-fighting
@@ -110,14 +112,16 @@ This only applies if you are using Mono. There may be an equivalent step if you 
 ## Start collecting word statistics
 
 1. Start SampleStreamConsumer.exe on the server and let it run without any rate limit (the 0 parameter) while you continue setting up the system. This lets the system build up decently accurate language statistics, which will be needed soon for the system to calculate how similar tweets are to each other. To run SampleStreamConsumer on Linux, from the `/binaries/ct` folder:
-```
-> mono SampleStreamConsumer.exe 0
-```
+
+    ```
+    > mono SampleStreamConsumer.exe 0
+    ```
 
 2. Check that the TweetJson table is being populated:
-```sql
-select count(*) from TweetJson;
-```
+
+    ```sql
+    select count(*) from TweetJson;
+    ```
 
 If there is data in the table, let the process run and move on to the next step, otherwise check `debug.txt` to see if there are any errors.
 
@@ -125,9 +129,11 @@ If there is data in the table, let the process run and move on to the next step,
 ## Set up the web front-end
 
 1. In some way make the `/Web` directory publicly accessible from your web server. On Linux/Apache an easy way is to create a symbolic link from the `/Web` folder to the web root:
-```
-ln -s /path/to/web/root/crisistracker /path/to/CrisisTracker/Web
-```
+
+    ```
+    ln -s /path/to/web/root/crisistracker /path/to/CrisisTracker/Web
+    ```
+
 2. Load up the site in a web browser and check that it is accessible. There is no data yet in the database, so everything will look empty.
 
 
@@ -138,19 +144,21 @@ This step is only required if you wish to use the automated topic classification
 1. Go to www.YourCrisisTrackerURLHere.com/aidr/admin/overview.php
 2. From the overview page, click "Manage crisis types" and create a new crisis type (e.g. hurricane, earthquake, war)
 3. From the overview page, click "Manage attributes" and create new attributes with labels that you want the system to learn how to classify. Note that `null` is a reserved value for negative classes. Examples:
-```
-  Attribute: Eyewitness report (code: eyewitness)
-  Labels:    Not eyewitness (code: null)
-             Eyewitness (code: eyewitness)
 
-  Attribute: Region (code: region)
-  Labels:    Not specified (code: null)
-             City center (code: center)
-             South parts (code: south)
-             North parts (code: north)
-             The river (code: river)
-             Other (code: other)
-```
+    ```
+    Attribute: Eyewitness report (code: eyewitness)
+    Labels:    Not eyewitness (code: null)
+               Eyewitness (code: eyewitness)
+
+    Attribute: Region (code: region)
+    Labels:    Not specified (code: null)
+               City center (code: center)
+               South parts (code: south)
+               North parts (code: north)
+               The river (code: river)
+               Other (code: other)
+    ```
+
 4. From the overview page, click "Add new crisis". Give your crisis a code (e.g. bigtown_hurricane_2013.en, see note below), a name, a type and add the attributes you created.
 
 5. Open `/binaries/settings.xml` in a text editor. Modify the crisis code under filterStreamConsumerAidr and aidrRedisConsumer to match the code prefix you used in the previous step. If you created "wars_of_the_roses.en" and "wars_of_the_roses.fr", you enter "wars_of_the_roses" as the crisis code and "aidr_predict.wars_of_the_roses.*" as the subscribe pattern.
@@ -167,65 +175,79 @@ For more information about AIDR's Predict module, see http://aidr.qcri.org
 1. Close SampleStreamConsumer.exe (`ctrl-c`) that you started previously.
 2. Make sure the Redis server is running.
 3. Run CrisisTracker's back-end. On Linux, from the `/bin` folder:
-```
-> sh start_ct_with_aidr.sh
-```
+
+    ```
+    > sh start_ct_with_aidr.sh
+    ```
+
 4. Check that all the six applications that make up CrisisTracker have been started:
-```
-> screen -ls
-```
-This should list
-```
-SampleConsumer
-FilterConsumerAidr
-AidrPredict
-AidrConsumer
-TweetParser
-TweetClusterer
-```
-If not, run `sh stop_ct_with_aidr.sh` and check `debug.txt`.
+
+    ```
+    > screen -ls
+    ```
+
+    This should list
+
+    ```
+    SampleConsumer
+    FilterConsumerAidr
+    AidrPredict
+    AidrConsumer
+    TweetParser
+    TweetClusterer
+    ```
+
+    If not, run `sh stop_ct_with_aidr.sh` and check `debug.txt`.
 
 5. Check that all major database tables are being populated (if not, check `debug.txt`):
-```sql
- select count(*) from Word;
- select count(*) from WordScore;
- select count(*) from Tweet;
- select count(*) from TweetCluster;
- select count(*) from Story;
-```
+
+    ```sql
+    select count(*) from Word;
+    select count(*) from WordScore;
+    select count(*) from Tweet;
+    select count(*) from TweetCluster;
+    select count(*) from Story;
+    ```
 
 6. Open/refresh your web browser to check that the web front-end is displaying stories.
 
 ### Without AIDR Predict
 
 1. Close SampleStreamConsumer.exe (`ctrl-c`) that you started previously.
-3. Run CrisisTracker's back-end. On Linux, from the `/bin` folder:
-```
-> sh start_ct_without_aidr.sh
-```
-4. Check that all the four applications that make up CrisisTracker have been started:
-```
-> screen -ls
-```
-This should list
-```
-SampleConsumer
-FilterConsumer
-TweetParser
-TweetClusterer
-```
-If not, run `sh stop_ct_without_aidr.sh` and check `debug.txt`.
+2. Run CrisisTracker's back-end. On Linux, from the `/bin` folder:
 
-5. Check that all major database tables are being populated (if not, check `debug.txt`):
-```sql
- select count(*) from Word;
- select count(*) from WordScore;
- select count(*) from Tweet;
- select count(*) from TweetCluster;
- select count(*) from Story;
-```
+    ```
+    > sh start_ct_without_aidr.sh
+    ```
 
-6. Open/refresh your web browser to check that the web front-end is displaying stories.
+3. Check that all the four applications that make up CrisisTracker have been started:
+
+    ```
+    > screen -ls
+    ```
+
+    This should list
+
+    ```
+    SampleConsumer
+    FilterConsumer
+    TweetParser
+    TweetClusterer
+    ```
+
+    If not, run `sh stop_ct_without_aidr.sh` and check `debug.txt`.
+
+4. Check that all major database tables are being populated (if not, check `debug.txt`):
+
+    ```sql
+    select count(*) from Word;
+    select count(*) from WordScore;
+    select count(*) from Tweet;
+    select count(*) from TweetCluster;
+    select count(*) from Story;
+    ```
+
+5. Open/refresh your web browser to check that the web front-end is displaying stories.
 
 ### Debugging
 
@@ -233,22 +255,22 @@ CrisisTracker runs its different applications in [screens](http://www.rackaid.co
 
 The following SQL commands can be used to check that everything is working properly. If any of the statements returns no (or old) data, debug by first checking the debug.txt file for errors and then attaching to the corresponding screen to see if any clues are to be found there.
 
-```sql
--- Check that tweets are being collected from Twitter and stored by SampleStreamConsumer
-select * from TweetJson where WordStatsOnly limit 10;
+    ```sql
+    -- Check that tweets are being collected from Twitter and stored by SampleStreamConsumer
+    select * from TweetJson where WordStatsOnly limit 10;
 
--- Check that tweets are being collected from Twitter and stored by FilterStreamConsumer/FilterStreamConsumerAidr
-select * from TweetJson where not WordStatsOnly limit 10;
+    -- Check that tweets are being collected from Twitter and stored by FilterStreamConsumer/FilterStreamConsumerAidr
+    select * from TweetJson where not WordStatsOnly limit 10;
 
--- Check that tweets are being parsed correctly by TweetParser/TweetParserAidr
-select CreatedAt from Tweet order by TweetID desc limit 10;
+    -- Check that tweets are being parsed correctly by TweetParser/TweetParserAidr
+    select CreatedAt from Tweet order by TweetID desc limit 10;
 
--- Check that TweetClusters are being created by TweetClusterer
-select StartTime from TweetCluster where StartTime < utc_timestamp() order by TweetClusterID desc limit 10;
+    -- Check that TweetClusters are being created by TweetClusterer
+    select StartTime from TweetCluster where StartTime < utc_timestamp() order by TweetClusterID desc limit 10;
 
--- Check that Stories are being created by TweetClusterer
-select StartTime from Story order by StoryID desc limit 10;
-```
+    -- Check that Stories are being created by TweetClusterer
+    select StartTime from Story order by StoryID desc limit 10;
+    ```
 
 **NOTE:** AIDR's classification module does not write to debug.txt and attaching to the screen is the only way to see possible error messages.
 
