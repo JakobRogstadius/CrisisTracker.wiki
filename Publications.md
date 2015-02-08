@@ -37,9 +37,13 @@ Rogstadius, J., Teixeira, C., Karapanos, E., and Kostakos, V. (2013). "An Introd
 
 ### Suggested Citation
 
+Rogstadius, J., Teixeira, C., Vukovic, M., and Kostakos, V., Karapanos, E., Laredo, J. (2013). "CrisisTracker: Crowdsourced Social Media Curation for Disaster Awareness". In: IBM Journal of Research and Development 57.5, pp. 4:1-4:13.
+
 ##  \[[pdf](Rogstadius_2011_A_real-time_social_media_aggregation_tool.pdf)]
 
 ### Abstract
+
+Social media is gaining interest among emergency response professionals and researchers as a source of real-time information about ongoing events. In this paper we summarize conclusions from using of a software prototype that gathered, clustered and visualized status updates from the social microblogging service Twitter in relation to five large-scale events during the spring of 2011. We identify difference different uses for gathered information and discuss metrics for prioritization of information with regard to these uses.
 
 ### Suggested Citation
 
@@ -49,6 +53,7 @@ Rogstadius, J., Kostakos, V., Laredo, J. and Vukovic, M. (2011). "A real-time so
 
 ### Abstract
 
+Crowdsourced labor markets represent a powerful new paradigm for accomplishing work. Understanding the motivating factors that lead to high quality work could have significant benefits. However, researchers have so far found that motivating factors such as increased monetary reward generally increase workers’ willingness to accept a task or the speed at which a task is completed, but do not improve the quality of the work. We hypothesize that factors that in-crease the intrinsic motivation of a task – such as framing a task as helping others – may succeed in improving output quality where extrinsic motivators such as increased pay do not. In this paper we present an experiment testing this hypothesis along with a novel experimental design that enables controlled experimentation with intrinsic and extrinsic motivators in Amazon’s Mechanical Turk, a popular crowd-sourcing task market. Results suggest that intrinsic motivation can indeed improve the quality of workers’ output, con-firming our hypothesis. Furthermore, we find a synergistic interaction between intrinsic and extrinsic motivators that runs contrary to previous literature suggesting “crowding out” effects. Our results have significant practical and theoretical implications for crowd work.
 ### Suggested Citation
 
 Rogstadius, J., Kostakos, V., Kittur, A., Smus, B., Laredo, J. and Vukovic, M. (2011). "An Assessment of Intrinsic and Extrinsic Motivation on Task Performance in Crowdsourcing Markets". In: Proc. ICWSM11. Barcelona, Spain. pp. 321-328.
@@ -60,9 +65,3 @@ Rogstadius, J., Kostakos, V., Kittur, A., Smus, B., Laredo, J. and Vukovic, M. (
 ### Suggested Citation
 
 Rogstadius, J., Kostakos, V., Laredo, J. and Vukovic, M. (2011). "Towards Real-time Emergency Response using Crowd Supported Analysis of Social Media". In: CHI 2011 Workshop on Crowdsourcing and Human Computation. Vancouver, Canada.
-
-
-
-
-
-Rogstadius, J., Teixeira, C., Vukovic, M., and Kostakos, V., Karapanos, E., Laredo, J. (2013). "CrisisTracker: Crowdsourced Social Media Curation for Disaster Awareness". In: IBM Journal of Research and Development 57.5, pp. 4:1-4:13.
