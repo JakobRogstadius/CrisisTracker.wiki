@@ -1,6 +1,6 @@
 # Publications
 
-## Enhancing Disaster Situational Awareness Through Scalable Curation of Social Media \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2014_PhD_thesis.pdf)]
+## Enhancing Disaster Situational Awareness Through Scalable Curation of Social Media \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2014_PhD_thesis.pdf?raw=true)]
 
 ### Abstract
 
@@ -16,7 +16,7 @@
 
 Rogstadius, J. (2014). "Enhancing Disaster Situational Awareness Through Scalable Curation of Social Media" (Doctoral dissertation). University of Madeira, Portugal.
 
-## An Introduction for System Developers to Volunteer Roles in Crisis Response and Recovery \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2013_Volunteer_Roles_in_Crisis_Response_and_Recovery.pdf)]
+## An Introduction for System Developers to Volunteer Roles in Crisis Response and Recovery \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2013_Volunteer_Roles_in_Crisis_Response_and_Recovery.pdf?raw=true)]
 
 ### Abstract
 
@@ -26,7 +26,7 @@ Rogstadius, J. (2014). "Enhancing Disaster Situational Awareness Through Scalabl
 
 Rogstadius, J., Teixeira, C., Karapanos, E., and Kostakos, V. (2013). "An Introduction for System Developers to Volunteer Roles in Crisis Response and Recovery". In: Proc.ISCRAM13. Baden-Baden, Germany.
 
-## CrisisTracker: Crowdsourced Social Media Curation for Disaster Awareness \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2013_CrisisTracker_Crowdsourced_Social_Media_Curation_for_Disaster_Awareness.pdf)]
+## CrisisTracker: Crowdsourced Social Media Curation for Disaster Awareness \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2013_CrisisTracker_Crowdsourced_Social_Media_Curation_for_Disaster_Awareness.pdf?raw=true)]
 
 ### Abstract
 
@@ -36,7 +36,7 @@ Rogstadius, J., Teixeira, C., Karapanos, E., and Kostakos, V. (2013). "An Introd
 
 Rogstadius, J., Teixeira, C., Vukovic, M., and Kostakos, V., Karapanos, E., Laredo, J. (2013). "CrisisTracker: Crowdsourced Social Media Curation for Disaster Awareness". In: IBM Journal of Research and Development 57.5, pp. 4:1-4:13.
 
-## A real-time social media aggregation tool: Reflections from five large-scale events \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2011_A_real-time_social_media_aggregation_tool.pdf)]
+## A real-time social media aggregation tool: Reflections from five large-scale events \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2011_A_real-time_social_media_aggregation_tool.pdf?raw=true)]
 
 ### Abstract
 
@@ -46,7 +46,7 @@ Rogstadius, J., Teixeira, C., Vukovic, M., and Kostakos, V., Karapanos, E., Lare
 
 Rogstadius, J., Kostakos, V., Laredo, J. and Vukovic, M. (2011). "A real-time social media aggregation tool: Reflections from five large-scale events". In: ECSCW 2011 Workshop on Collective Intelligence and CSCW in Crisis Situations. Aarhus, Denmark.
 
-## An Assessment of Intrinsic and Extrinsic Motivation on Task Performance in Crowdsourcing Markets \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2011_An_assessment_of_intrinsic_and_extrinsic_motivation_on_task_performance_in_crowdsourcing_markets.pdf)]
+## An Assessment of Intrinsic and Extrinsic Motivation on Task Performance in Crowdsourcing Markets \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2011_An_assessment_of_intrinsic_and_extrinsic_motivation_on_task_performance_in_crowdsourcing_markets.pdf?raw=true)]
 
 ### Abstract
 
@@ -56,7 +56,7 @@ Rogstadius, J., Kostakos, V., Laredo, J. and Vukovic, M. (2011). "A real-time so
 
 Rogstadius, J., Kostakos, V., Kittur, A., Smus, B., Laredo, J. and Vukovic, M. (2011). "An Assessment of Intrinsic and Extrinsic Motivation on Task Performance in Crowdsourcing Markets". In: Proc. ICWSM11. Barcelona, Spain. pp. 321-328.
 
-## Towards Real-time Emergency Response using Crowd Supported Analysis of Social Media \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2011_Towards_real-time_emergency_response_using_crowd_supported_analysis_of_social_media.pdf)]
+## Towards Real-time Emergency Response using Crowd Supported Analysis of Social Media \[[pdf](https://github.com/JakobRogstadius/CrisisTracker/blob/master/Publications/Rogstadius_2011_Towards_real-time_emergency_response_using_crowd_supported_analysis_of_social_media.pdf?raw=true)]
 
 ### Abstract
 
